@@ -8,18 +8,22 @@ import {
 } from "react-native";
 import React, { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Redirect } from "expo-router";
+import {useRouter} from "expo-router";
 
 export default function signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const router=useRouter();
 
   const handelForm = async () => {
-    const { savedEmail, savedpassword } = await AsyncStorage.getItem("user");
+    const { name,savedEmail, savedpassword } = await AsyncStorage.getItem("user");
 
     if (email == "" || password == "") {
       Alert.alert("All fildes are require ");
       return;
+    }
+    if (password.length() < 6) {
+      Alert.alert("password at least 6 letter");
     }
     if (password !== savedpassword && email == savedEmail) {
       Alert.alert("wrong email or password");
@@ -29,7 +33,7 @@ export default function signup() {
     setEmail("");
     setPassword("");
 
-    Redirect("/");
+    router.replace("/")
   };
   return (
     <View>
@@ -52,6 +56,9 @@ export default function signup() {
 
       <Pressable onPress={handelForm}>
         <Text>Login</Text>
+      </Pressable>
+      <Pressable onPress={router.replace("/signup")}>
+        <Text>signUp</Text>
       </Pressable>
     </View>
   );

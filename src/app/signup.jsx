@@ -8,9 +8,10 @@ import {
 } from "react-native";
 import React, { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Redirect } from "expo-router";
+import { useRouter } from "expo-router";
 
 export default function signup() {
+  const router=useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,13 +21,16 @@ export default function signup() {
       Alert.alert("All fildes are require ");
       return;
     }
+    if (password.length() < 6) {
+      Alert.alert("password at least 6 letter");
+    }
     if (password !== conformPassword) {
       Alert.alert("password and conforme password mush be same ");
       return;
     }
     try {
       await AsyncStorage.setItem("user", {
-       
+        name:name,
         email: email,
         password: password,
       });
@@ -35,7 +39,7 @@ export default function signup() {
       setName("");
       setPassword("");
       setconformPassword("");
-      Redirect("/");
+      router.replace("/login");
     } catch (error) {
       Alert.alert(error);
     }
