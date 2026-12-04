@@ -1,14 +1,10 @@
+import { Stack } from "expo-router";
 
-import AppTabs from '@/components/app-tabs';
-
-
-
-export default function TabLayout() {
-
-  return (
-
-
-    <AppTabs />
-
-  );
+export default function RootLayout()
+{
+  return(<Stack screenOptions={{headerShown:false}}>
+<Stack.Screen name="index"/>
+<Stack.Screen name="(auth)"/>
+<Stack.Screen name="(main)"/>
+  </Stack>)
 }

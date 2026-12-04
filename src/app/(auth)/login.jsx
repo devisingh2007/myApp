@@ -16,8 +16,8 @@ export default function signup() {
   const router=useRouter();
 
   const handelForm = async () => {
-    const { name,savedEmail, savedpassword } = await AsyncStorage.getItem("user");
-
+    const userData= await AsyncStorage.getItem("user");
+    const { name,savedEmail, savedpassword } = JSON.parse(userData);
     if (email == "" || password == "") {
       Alert.alert("All fildes are require ");
       return;
@@ -29,9 +29,10 @@ export default function signup() {
       Alert.alert("wrong email or password");
       return;
     }
-
+    
     setEmail("");
     setPassword("");
+    await AsyncStorage.setItem("loggedInUser",JSON.stringify({name:name,email:savedEmail}))
 
     router.replace("/")
   };
