@@ -16,5 +16,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "src/components/app-tabs.jsx", "src/app/(main)/index.tsx"  ]
+, "src/components/app-tabs.jsx", "src/app/(main)/index.jsx"  ]
 }

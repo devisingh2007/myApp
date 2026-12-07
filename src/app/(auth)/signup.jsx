@@ -1,16 +1,19 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TextInput,
-  Pressable,
-  Alert,
-} from "react-native";
-import React, { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import {
+  Alert,
+  Pressable,
+  StyleSheet,
+  Text,
+  KeyboardAvoidingView,
+  ScrollView,
+  Platform,
+  TextInput,
+  View,
+} from "react-native";
 
-export default function signup() {
+export default function Signup() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -37,7 +40,7 @@ export default function signup() {
           name: name,
           email: email,
           password: password,
-        })
+        }),
       );
 
       console.log("sign up complete almost");
@@ -45,7 +48,7 @@ export default function signup() {
       setName("");
       setPassword("");
       setconformPassword("");
-      router.replace("/login");
+      router.push("/login");
       console.log("sign up complete");
     } catch (error) {
       Alert.alert(error);
@@ -53,62 +56,71 @@ export default function signup() {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.card}>
-        <Text style={styles.title}>Create Account</Text>
-        <Text style={styles.subtitle}>Sign up to get started</Text>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.card}>
+          <Text style={styles.title}>Create Account</Text>
+          <Text style={styles.subtitle}>Sign up to get started</Text>
 
-        <Text style={styles.label}>Enter Your Name :</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Type here..."
-          placeholderTextColor="#9AA0B4"
-          value={name}
-          onChangeText={setName}
-        />
+          <Text style={styles.label}>Enter Your Name :</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Type here..."
+            placeholderTextColor="#9AA0B4"
+            value={name}
+            onChangeText={setName}
+          />
 
-        <Text style={styles.label}>Enter Your Email :</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Type here..."
-          placeholderTextColor="#9AA0B4"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
+          <Text style={styles.label}>Enter Your Email :</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Type here..."
+            placeholderTextColor="#9AA0B4"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+          />
 
-        />
+          <Text style={styles.label}>Password :</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Type here..."
+            placeholderTextColor="#9AA0B4"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+          />
 
-        <Text style={styles.label}>Password :</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Type here..."
-          placeholderTextColor="#9AA0B4"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-        />
+          <Text style={styles.label}>Confirm Password :</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Type here..."
+            placeholderTextColor="#9AA0B4"
+            value={conformPassword}
+            onChangeText={setconformPassword}
+            secureTextEntry
+          />
 
-        <Text style={styles.label}>Confirm Password :</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Type here..."
-          placeholderTextColor="#9AA0B4"
-          value={conformPassword}
-          onChangeText={setconformPassword}
-          secureTextEntry
-        />
-
-        <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={handelForm}
-        >
-          <Text style={styles.buttonText}>SignUp Now</Text>
-        </Pressable>
-      </View>
-    </View>
+          <Pressable
+            style={({ pressed }) => [
+              styles.button,
+              pressed && styles.buttonPressed,
+            ]}
+            onPress={handelForm}
+          >
+            <Text style={styles.buttonText}>SignUp Now</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -116,8 +128,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F7FB",
+  },
+  scroll: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: "center",
     paddingHorizontal: 22,
+    paddingVertical: 24,
   },
   card: {
     backgroundColor: "#FFFFFF",
