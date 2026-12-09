@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View, Pressable, Alert } from "react-native";
-import React, { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Burnt from "burnt";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useRouter } from "expo-router";
-import * as Burnt from "burnt";
+import { useEffect, useState } from "react";
+import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
 const SECRET_DATA = {
   accountNumber: "1234 5678 9012",
@@ -25,12 +25,12 @@ export default function Index() {
     }
 
     async function getdata() {
-      const userData = await AsyncStorage.getItem("loggedInUser");
-      if (!userData) {
-        router.replace("/login");
-        return;
-      }
-      setUserdetail(JSON.parse(userData));
+      const storedUser = await AsyncStorage.getItem("loggedInUser");
+      
+
+      const userData = JSON.parse(storedUser);
+      
+      setUserdetail(userData);
     }
 
     getdata();
@@ -38,11 +38,8 @@ export default function Index() {
   }, [router]);
 
   if (!userdetail) return null;
-const handleLogout = async () => {
-  Alert.alert(
-    "Logout Confirmation",
-    "Do you really want to log out?", 
-    [ 
+  const handleLogout = async () => {
+    Alert.alert("Logout Confirmation", "Do you really want to log out?", [
       {
         text: "No",
         style: "cancel",
@@ -54,16 +51,14 @@ const handleLogout = async () => {
         onPress: async () => {
           try {
             await AsyncStorage.removeItem("loggedInUser");
-            router.replace("/login"); 
+            router.replace("/login");
           } catch (error) {
             console.log("Logout error:", error);
           }
         },
       },
-    ]
-  );
-};
-
+    ]);
+  };
 
   const UnlockData = async () => {
     if (hardware) {
@@ -175,6 +170,12 @@ const handleLogout = async () => {
             <Text style={styles.buttonText}>Lock My Data</Text>
           </Pressable>
         )}
+      </View>
+
+      <View>
+        <Pressable onPress={() => router.replace("/Scan")}>
+          <Text> QR Scanner</Text>
+        </Pressable>
       </View>
     </View>
   );

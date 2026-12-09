@@ -21,7 +21,7 @@ export default function Signup() {
   const [conformPassword, setconformPassword] = useState("");
 
   const handelForm = async () => {
-    if (name == "" || email == "" || password == "" || conformPassword == "") {
+    if (name === "" || email === "" || password === "" || conformPassword === "") {
       Alert.alert("All fildes are require ");
       return;
     }
@@ -119,6 +119,17 @@ export default function Signup() {
             <Text style={styles.buttonText}>SignUp Now</Text>
           </Pressable>
         </View>
+
+
+         <Pressable
+                style={({ pressed }) => [
+                  styles.signupButton,
+                  pressed && styles.buttonPressed,
+                ]}
+                onPress={() => router.replace("/login")}
+              >
+                <Text style={styles.signupText}>Login</Text>
+              </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -196,5 +207,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "700",
     letterSpacing: 0.4,
+  }, signupButton: {
+    marginTop: 12,
+    paddingVertical: 12,
+    alignItems: "center",
+  },
+  signupText: {
+    color: "#4f46e5",
+    fontSize: 15,
+    fontWeight: "600",
   },
 });

@@ -6,7 +6,7 @@ import {
   Pressable,
   Alert,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useState ,useEffect} from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 
@@ -14,6 +14,21 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
+
+    useEffect(() => {
+      async function getdata() {
+      const storedUser = await AsyncStorage.getItem("loggedInUser");
+      console.log(storedUser);
+      if (storedUser) {
+        router.replace("/");
+        return;
+      }
+
+    
+    }
+getdata();
+    },[router]);
+
 
   const handelForm = async () => {
     const userData = await AsyncStorage.getItem("user");
